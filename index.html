@@ -107,10 +107,10 @@ dialog::backdrop{background:#000}
   </div>
 </dialog>
 
-<script src="data.js"></script>
+<script src="data.js?v=2"></script>
 <script>
 (function(){
-  var list = window.POSTERS || [];
+  var list = (window.POSTERS || []).filter(function(p){ return p.img; });
   var $ = function(id){ return document.getElementById(id); };
   var grid = $("grid"), viewer = $("viewer"), stage = $("stage"), vimg = $("vimg");
   var batch = "", shown = [], current = 0;
@@ -125,24 +125,19 @@ dialog::backdrop{background:#000}
 
   var cards = list.map(function(p){
     var li = el("li", "card");
-    var frame = el(p.img ? "button" : "div", "frame");
+    var frame = el("button", "frame");
     var mat = el("span", "mat");
-    if (p.img){
-      frame.type = "button";
-      frame.setAttribute("aria-label", "ดูโปสเตอร์ของ " + p.name + " ขนาดใหญ่");
-      var img = el("img");
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.referrerPolicy = "no-referrer";
-      img.alt = "โปสเตอร์ผลงานของ " + p.name;
-      img.onerror = function(){ mat.textContent = "เปิดภาพไม่ได้ในขณะนี้"; mat.className = "mat pending"; };
-      img.src = p.thumb;
-      mat.appendChild(img);
-      frame.addEventListener("click", function(){ open(shown.indexOf(p)); });
-    } else {
-      mat.className = "mat pending";
-      mat.textContent = "รอไฟล์โปสเตอร์";
-    }
+    frame.type = "button";
+    frame.setAttribute("aria-label", "ดูโปสเตอร์ของ " + p.name + " ขนาดใหญ่");
+    var img = el("img");
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+    img.alt = "โปสเตอร์ผลงานของ " + p.name;
+    img.onerror = function(){ mat.textContent = "เปิดภาพไม่ได้ในขณะนี้"; mat.className = "mat pending"; };
+    img.src = p.thumb;
+    mat.appendChild(img);
+    frame.addEventListener("click", function(){ open(shown.indexOf(p)); });
     frame.appendChild(mat);
     var plate = el("div", "plate");
     plate.appendChild(el("span", "name", p.name));
