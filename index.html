@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>โปสเตอร์ผลงานสหกิจศึกษา · ภาควิชาครุศาสตร์โยธา มจพ.</title>
+<meta name="description" content="นิทรรศการออนไลน์โปสเตอร์ A0 ผลงานสหกิจศึกษาของนักศึกษา ภาควิชาครุศาสตร์โยธา คณะครุศาสตร์อุตสาหกรรม มจพ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c1a30; --bg2:#12264a; --ink:#f4f1e8; --muted:#b9c3d6;
+  --gold-dark:#8a6a14; --gold:#b08d2a; --gold-light:#e3c56b;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important} /* .card sets display:flex, which would otherwise beat the hidden attribute */
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif;line-height:1.6}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;z-index:5;background:#fff;color:#000;padding:8px 12px;border-radius:6px}
+header{text-align:center;padding:48px 20px 30px;background:linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:3px solid var(--gold-dark)}
+header p{margin:0;color:var(--muted)}
+.kicker{font-weight:600;letter-spacing:.04em;color:var(--gold-light)!important}
+h1{margin:6px 0 4px;font-size:clamp(1.6rem,4.6vw,2.7rem);line-height:1.35;font-weight:700}
+.rule{width:96px;height:3px;margin:16px auto 0;background:linear-gradient(90deg,transparent,var(--gold-light),transparent)}
+.tools{position:sticky;top:0;z-index:3;background:rgba(12,26,48,.96);border-bottom:1px solid rgba(176,141,42,.35);padding:12px 20px}
+.tools-in{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+#q{flex:1 1 260px;min-width:0;font:inherit;font-size:1rem;padding:10px 14px;border-radius:8px;border:2px solid var(--gold-dark);background:#fff;color:#101828}
+#q:focus{outline:3px solid var(--gold-light);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.92rem;cursor:pointer;padding:6px 14px;border-radius:8px;border:1px solid var(--gold);background:transparent;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--gold-light);border-color:var(--gold-light);color:#1b1403;font-weight:600}
+#count{margin:0;color:var(--muted);font-size:.92rem}
+main{max-width:1280px;margin:0 auto;padding:32px 20px 60px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:40px 30px}
+.card{display:flex;flex-direction:column;min-width:0}
+/* every frame has exactly the same size: A0 portrait ratio, posters are fitted, never cropped */
+.frame{display:block;width:100%;aspect-ratio:841/1189;padding:10px;border:0;border-radius:4px;cursor:zoom-in;
+  background:linear-gradient(135deg,#6e5310 0%,#b08d2a 22%,#7d5f12 45%,#c3a140 68%,#6e5310 100%);
+  box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,236,170,.55)}
+.mat{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#fdfcf8;border:2px solid #4f3b09;overflow:hidden}
+.mat img{display:block;width:100%;height:100%;object-fit:contain}
+.frame:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (hover:hover){button.frame{transition:transform .18s}button.frame:hover{transform:translateY(-4px)}}
+div.frame{cursor:default}
+.pending{color:#6b6250;text-align:center;padding:16px;font-weight:600}
+.plate{text-align:center;padding:14px 6px 0}
+.name{display:block;font-size:1.14rem;font-weight:700;line-height:1.45}
+.sid{display:block;margin-top:2px;font-size:1.08rem;font-weight:600;color:var(--gold-light);font-variant-numeric:tabular-nums;letter-spacing:.05em}
+.empty{text-align:center;color:var(--muted);padding:50px 0}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:22px 20px 34px;border-top:1px solid rgba(176,141,42,.35)}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:100vw;max-height:100vh;max-height:100dvh;background:#060d19;color:var(--ink)}
+dialog::backdrop{background:#000}
+.viewer{display:flex;flex-direction:column;height:100%}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--gold-dark)}
+.who{flex:1;min-width:0;line-height:1.35}
+.who strong{display:block;font-size:1.05rem}
+.who span{color:var(--gold-light);font-variant-numeric:tabular-nums;letter-spacing:.05em}
+.btn{font:inherit;cursor:pointer;min-width:44px;height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--gold);background:transparent;color:var(--ink)}
+.stage{flex:1;min-height:0;overflow:auto;display:flex;padding:12px}
+.stage img{margin:auto;max-width:100%;max-height:100%;cursor:zoom-in;background:#fff;border:4px solid var(--gold)}
+.stage.zoom img{max-width:none;max-height:none;width:max(1600px,100%);height:auto;cursor:zoom-out;margin:0}
+@media (max-width:600px){
+  header{padding:32px 16px 22px}
+  .tools{position:static}
+  main{padding:24px 24px 44px}
+  .grid{grid-template-columns:minmax(0,1fr);gap:34px;max-width:380px;margin:0 auto}
+  .bar{gap:6px;padding:8px}
+  .btn{padding:0 8px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#gallery">ข้ามไปที่โปสเตอร์</a>
+<header>
+  <p class="kicker">นิทรรศการออนไลน์ · โปสเตอร์ A0</p>
+  <h1>ผลงานสหกิจศึกษา<br>ภาควิชาครุศาสตร์โยธา</h1>
+  <p>คณะครุศาสตร์อุตสาหกรรม มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</p>
+  <div class="rule"></div>
+</header>
+<div class="tools">
+  <div class="tools-in">
+    <input id="q" type="search" placeholder="ค้นหาด้วยชื่อ หรือรหัสนิสิต" aria-label="ค้นหาด้วยชื่อหรือรหัสนิสิต" autocomplete="off">
+    <div class="chips" id="chips" role="group" aria-label="กรองตามรุ่นรหัส"></div>
+    <p id="count" aria-live="polite"></p>
+  </div>
+</div>
+<main id="gallery">
+  <ul class="grid" id="grid"></ul>
+  <p class="empty" id="empty" hidden>ไม่พบชื่อหรือรหัสนิสิตที่ค้นหา</p>
+  <noscript><p class="empty">กรุณาเปิด JavaScript เพื่อดูโปสเตอร์</p></noscript>
+</main>
+<footer>ผลงานและเนื้อหาในโปสเตอร์เป็นของนักศึกษาผู้จัดทำ</footer>
+
+<dialog id="viewer" aria-label="ดูโปสเตอร์ขนาดใหญ่">
+  <div class="viewer">
+    <div class="bar">
+      <div class="who"><strong id="vname"></strong><span id="vid"></span></div>
+      <button class="btn" id="prev" type="button" aria-label="โปสเตอร์ก่อนหน้า">‹</button>
+      <button class="btn" id="next" type="button" aria-label="โปสเตอร์ถัดไป">›</button>
+      <button class="btn" id="zoom" type="button" aria-pressed="false">ขยาย</button>
+      <button class="btn" id="close" type="button" aria-label="ปิด">✕</button>
+    </div>
+    <div class="stage" id="stage"><img id="vimg" alt="" referrerpolicy="no-referrer"></div>
+  </div>
+</dialog>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var list = window.POSTERS || [];
+  var $ = function(id){ return document.getElementById(id); };
+  var grid = $("grid"), viewer = $("viewer"), stage = $("stage"), vimg = $("vimg");
+  var batch = "", shown = [], current = 0;
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+  function norm(s){ return String(s).toLowerCase().replace(/\s+/g, ""); }
+
+  var cards = list.map(function(p){
+    var li = el("li", "card");
+    var frame = el(p.img ? "button" : "div", "frame");
+    var mat = el("span", "mat");
+    if (p.img){
+      frame.type = "button";
+      frame.setAttribute("aria-label", "ดูโปสเตอร์ของ " + p.name + " ขนาดใหญ่");
+      var img = el("img");
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      img.alt = "โปสเตอร์ผลงานของ " + p.name;
+      img.onerror = function(){ mat.textContent = "เปิดภาพไม่ได้ในขณะนี้"; mat.className = "mat pending"; };
+      img.src = p.thumb;
+      mat.appendChild(img);
+      frame.addEventListener("click", function(){ open(shown.indexOf(p)); });
+    } else {
+      mat.className = "mat pending";
+      mat.textContent = "รอไฟล์โปสเตอร์";
+    }
+    frame.appendChild(mat);
+    var plate = el("div", "plate");
+    plate.appendChild(el("span", "name", p.name));
+    plate.appendChild(el("span", "sid", p.id));
+    li.appendChild(frame);
+    li.appendChild(plate);
+    grid.appendChild(li);
+    return { p: p, li: li };
+  });
+
+  function apply(){
+    var q = norm($("q").value);
+    var n = 0;
+    shown = [];
+    cards.forEach(function(c){
+      var hit = (!batch || c.p.id.slice(0, 2) === batch) && (!q || norm(c.p.name + " " + c.p.id).indexOf(q) > -1 || c.p.id.indexOf(q) > -1);
+      c.li.hidden = !hit;
+      if (hit){ n++; if (c.p.img) shown.push(c.p); }
+    });
+    $("count").textContent = "แสดง " + n + " จาก " + list.length + " คน";
+    $("empty").hidden = n > 0;
+  }
+
+  function chip(value, label){
+    var b = el("button", "chip", label);
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(value === batch));
+    b.addEventListener("click", function(){
+      batch = value;
+      Array.prototype.forEach.call($("chips").children, function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+      apply();
+    });
+    $("chips").appendChild(b);
+  }
+  var batches = [];
+  list.forEach(function(p){ var k = p.id.slice(0, 2); if (batches.indexOf(k) < 0) batches.push(k); });
+  chip("", "ทั้งหมด");
+  batches.sort().reverse().forEach(function(k){ chip(k, "รหัส " + k); });
+
+  function setZoom(on){
+    stage.classList.toggle("zoom", on);
+    $("zoom").setAttribute("aria-pressed", String(on));
+    $("zoom").textContent = on ? "พอดีจอ" : "ขยาย";
+    stage.scrollTop = 0;
+    stage.scrollLeft = on ? (stage.scrollWidth - stage.clientWidth) / 2 : 0;
+  }
+  function show(i){
+    current = (i + shown.length) % shown.length;
+    var p = shown[current];
+    setZoom(false);
+    vimg.src = p.img;
+    vimg.alt = "โปสเตอร์ผลงานของ " + p.name;
+    $("vname").textContent = p.name;
+    $("vid").textContent = p.id;
+  }
+  function open(i){
+    if (i < 0) return;
+    show(i);
+    viewer.showModal();
+    document.documentElement.style.overflow = "hidden";
+  }
+  viewer.addEventListener("close", function(){ document.documentElement.style.overflow = ""; });
+  $("close").addEventListener("click", function(){ viewer.close(); });
+  $("prev").addEventListener("click", function(){ show(current - 1); });
+  $("next").addEventListener("click", function(){ show(current + 1); });
+  $("zoom").addEventListener("click", function(){ setZoom(!stage.classList.contains("zoom")); });
+  vimg.addEventListener("click", function(){ setZoom(!stage.classList.contains("zoom")); });
+  viewer.addEventListener("keydown", function(e){
+    if (stage.classList.contains("zoom")) return;
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+  $("q").addEventListener("input", apply);
+  apply();
+})();
+</script>
+</body>
+</html>
