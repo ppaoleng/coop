@@ -34,6 +34,10 @@ h1{margin:6px 0 4px;font-size:clamp(1.6rem,4.6vw,2.7rem);line-height:1.35;font-w
 #count{margin:0;color:var(--muted);font-size:.92rem}
 main{max-width:1280px;margin:0 auto;padding:32px 20px 60px}
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:40px 30px}
+/* one section per co-op year; the dashed line appears only between two visible sections */
+.group:not([hidden]) ~ .group:not([hidden]){margin-top:56px;padding-top:44px;border-top:5px dashed var(--gold)}
+.group h2{margin:0 0 28px;text-align:center;font-size:clamp(1.35rem,3.4vw,1.9rem);line-height:1.4;color:var(--gold-light)}
+.group h2 small{display:block;font-size:.95rem;font-weight:500;color:var(--muted)}
 .card{display:flex;flex-direction:column;min-width:0}
 /* every frame has exactly the same size: A0 portrait ratio, posters are fitted, never cropped */
 .frame{display:block;width:100%;aspect-ratio:841/1189;padding:10px;border:0;border-radius:4px;cursor:zoom-in;
@@ -83,12 +87,12 @@ dialog::backdrop{background:#000}
 <div class="tools">
   <div class="tools-in">
     <input id="q" type="search" placeholder="ค้นหาด้วยชื่อ หรือรหัสนิสิต" aria-label="ค้นหาด้วยชื่อหรือรหัสนิสิต" autocomplete="off">
-    <div class="chips" id="chips" role="group" aria-label="กรองตามรุ่นรหัส"></div>
+    <div class="chips" id="chips" role="group" aria-label="กรองตามปีสหกิจศึกษา"></div>
     <p id="count" aria-live="polite"></p>
   </div>
 </div>
 <main id="gallery">
-  <ul class="grid" id="grid"></ul>
+  <div id="groups"></div>
   <p class="empty" id="empty" hidden>ไม่พบชื่อหรือรหัสนิสิตที่ค้นหา</p>
   <noscript><p class="empty">กรุณาเปิด JavaScript เพื่อดูโปสเตอร์</p></noscript>
 </main>
@@ -107,13 +111,32 @@ dialog::backdrop{background:#000}
   </div>
 </dialog>
 
-<script src="data.js?v=3"></script>
+<script src="data.js?v=4"></script>
 <script>
 (function(){
   var list = (window.POSTERS || []).filter(function(p){ return p.img; });
+  list.sort(function(a, b){ return b.coop - a.coop; }); // newest co-op year first
   var $ = function(id){ return document.getElementById(id); };
-  var grid = $("grid"), viewer = $("viewer"), stage = $("stage"), vimg = $("vimg");
-  var batch = "", shown = [], current = 0;
+  var viewer = $("viewer"), stage = $("stage"), vimg = $("vimg");
+  var year = 0, shown = [], current = 0, groups = [];
+
+  function group(coop){
+    var g = groups[groups.length - 1];
+    if (g && g.coop === coop) return g;
+    var section = el("section", "group");
+    var title = el("h2", "", "สหกิจศึกษา " + coop);
+    var total = el("small");
+    var grid = el("ul", "grid");
+    title.id = "coop" + coop;
+    section.setAttribute("aria-labelledby", title.id);
+    title.appendChild(total);
+    section.appendChild(title);
+    section.appendChild(grid);
+    $("groups").appendChild(section);
+    g = { coop: coop, section: section, total: total, grid: grid };
+    groups.push(g);
+    return g;
+  }
 
   function el(tag, cls, text){
     var n = document.createElement(tag);
@@ -144,7 +167,7 @@ dialog::backdrop{background:#000}
     plate.appendChild(el("span", "sid", p.id));
     li.appendChild(frame);
     li.appendChild(plate);
-    grid.appendChild(li);
+    group(p.coop).grid.appendChild(li);
     return { p: p, li: li };
   });
 
@@ -153,9 +176,14 @@ dialog::backdrop{background:#000}
     var n = 0;
     shown = [];
     cards.forEach(function(c){
-      var hit = (!batch || c.p.id.slice(0, 2) === batch) && (!q || norm(c.p.name + " " + c.p.id).indexOf(q) > -1 || c.p.id.indexOf(q) > -1);
+      var hit = (!year || c.p.coop === year) && (!q || norm(c.p.name + " " + c.p.id).indexOf(q) > -1 || c.p.id.indexOf(q) > -1);
       c.li.hidden = !hit;
-      if (hit){ n++; if (c.p.img) shown.push(c.p); }
+      if (hit){ n++; shown.push(c.p); }
+    });
+    groups.forEach(function(g){
+      var k = shown.filter(function(p){ return p.coop === g.coop; }).length;
+      g.section.hidden = k === 0;
+      g.total.textContent = k + " คน";
     });
     $("count").textContent = "แสดง " + n + " จาก " + list.length + " คน";
     $("empty").hidden = n > 0;
@@ -164,18 +192,16 @@ dialog::backdrop{background:#000}
   function chip(value, label){
     var b = el("button", "chip", label);
     b.type = "button";
-    b.setAttribute("aria-pressed", String(value === batch));
+    b.setAttribute("aria-pressed", String(value === year));
     b.addEventListener("click", function(){
-      batch = value;
+      year = value;
       Array.prototype.forEach.call($("chips").children, function(x){ x.setAttribute("aria-pressed", String(x === b)); });
       apply();
     });
     $("chips").appendChild(b);
   }
-  var batches = [];
-  list.forEach(function(p){ var k = p.id.slice(0, 2); if (batches.indexOf(k) < 0) batches.push(k); });
-  chip("", "ทั้งหมด");
-  batches.sort().reverse().forEach(function(k){ chip(k, "รหัส " + k); });
+  chip(0, "ทั้งหมด");
+  groups.forEach(function(g){ chip(g.coop, "สหกิจศึกษา " + g.coop); });
 
   function setZoom(on){
     stage.classList.toggle("zoom", on);
